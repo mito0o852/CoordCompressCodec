@@ -296,6 +296,12 @@ class CoordinateUniverse:
                     raise ValueError(f"Node {node.node_id} expansion must contain at least two symbols.")
                 if node.node_id in node.expansion:
                     raise ValueError(f"Node {node.node_id} directly expands to itself.")
+                for child in node.expansion:
+                    if 0 <= child < BYTE_VOCAB_SIZE:
+                        continue
+                    prior = self._by_id.get(child)
+                    if prior is None or prior.layer >= layer_number:
+                        raise ValueError(f"Node {node.node_id} requires a byte or earlier layer, got {child}.")
                 seen_ids.add(node.node_id)
                 self._by_id[node.node_id] = node
                 layer_index[node.expansion] = node

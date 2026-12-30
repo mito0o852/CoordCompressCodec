@@ -29,6 +29,14 @@ Wrappers:
 - `zlib`
 - `lzma`
 - `bz2`
-- `best`
+- `mix` (optional, requires the new native helper)
+- `best` (encoder setting)
 
-`best` tries all supported wrappers and stores the smallest body.
+`best` retains its original choices of `none`, `zlib`, `lzma` and `bz2`.
+The decoder reads the selected wrapper from the header. The optional `mix`
+extension stores a complete [DCC2 frame](archive.md) around the varints.
+It still requires the same shared universe. Older readers can decode archives
+written with `best` and cannot read `mix`.
+
+For a standalone file use `archive.py compress` to encode the original bytes
+directly into a [DCC2 archive](archive.md).

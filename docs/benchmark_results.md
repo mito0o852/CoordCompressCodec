@@ -1,5 +1,8 @@
 # Benchmark Results
 
+The [lossless archive follow-up](archive.md) replays this table, verifies each
+serialized payload and compares the cost of a standalone DCC2 archive.
+
 Run from the `CoordCompressCodec/` repository root:
 
 ```bash

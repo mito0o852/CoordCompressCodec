@@ -1,0 +1,205 @@
+{
+  "versions": {
+    "python": "3.13.3",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "zlib": "1.2.12",
+    "compiler": "Apple clang version 16.0.0 (clang-1600.0.26.6)",
+    "brotli": "brotli 1.1.0",
+    "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***"
+  },
+  "native_sha256": "bdf41fcda1b748ae418d7a5c50d3063b876c17f899c7aad28e96238e7c725b10",
+  "dcc1_universe": {
+    "nodes": 4674,
+    "fingerprint": "e3e771b0f1aae58d7692655de17d4077056a7937a8df79fce4ad218956ff42a3",
+    "builder": {
+      "max_layers": 2,
+      "max_nodes_per_layer": 12000,
+      "max_ngram": 12,
+      "min_count": 3,
+      "active_min_count": 2
+    },
+    "json_bytes": 1116795,
+    "xz_json_bytes": 49792
+  },
+  "published": [
+    {
+      "name": "alice.txt",
+      "bytes": 174314,
+      "sha256": "30cb173f290507616869401e500daa37fab3c23cf9dd059f2fc36d2554201fbb",
+      "standard": {
+        "zlib": 60931,
+        "lzma": 54212,
+        "bz2": 49017,
+        "brotli": 51629,
+        "zstd": 55107
+      },
+      "symbols": 80263,
+      "dcc1": 56012,
+      "dcc1_mix": 52223,
+      "encode_seconds": 0.3126671250065556,
+      "dcc2": 43369,
+      "archive_sha256": "06084ec4ec2f6d82c0d2a39a33c0b3285b7ae7e409e5d51341c5e92d7b8d5494",
+      "decode_seconds": 0.2820839580017491,
+      "exact": true
+    },
+    {
+      "name": "apache_logs",
+      "bytes": 2368364,
+      "sha256": "87c5a72c4d0da1f4e60f36adc1cdeb6632498555a2d087c6dfb6de676e284d3f",
+      "standard": {
+        "zlib": 224585,
+        "lzma": 130260,
+        "bz2": 129257,
+        "brotli": 118602,
+        "zstd": 126327
+      },
+      "symbols": 239931,
+      "dcc1": 138157,
+      "dcc1_mix": 124056,
+      "encode_seconds": 4.798770875000628,
+      "dcc2": 68714,
+      "archive_sha256": "cb8c4935b27064eb51c61da64c379e69900736041f13154381ea88311ca3e94a",
+      "decode_seconds": 4.270933291001711,
+      "exact": true
+    },
+    {
+      "name": "posts.json",
+      "bytes": 27520,
+      "sha256": "35d44a4bde6d5614da88808ee6bd5a10a0414cf13c17645dbc3019a51064e87d",
+      "standard": {
+        "zlib": 7068,
+        "lzma": 6636,
+        "bz2": 5077,
+        "brotli": 6440,
+        "zstd": 6569
+      },
+      "symbols": 11678,
+      "dcc1": 6681,
+      "dcc1_mix": 6651,
+      "encode_seconds": 0.04341558300075121,
+      "dcc2": 4837,
+      "archive_sha256": "7a2b5b9f6fbbda1979ae3a68de72eed53465bf47b46d4da312421c6ea070dbea",
+      "decode_seconds": 0.03939516699756496,
+      "exact": true
+    },
+    {
+      "name": "iris.csv",
+      "bytes": 3858,
+      "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+      "standard": {
+        "zlib": 846,
+        "lzma": 804,
+        "bz2": 662,
+        "brotli": 632,
+        "zstd": 690
+      },
+      "symbols": 1853,
+      "dcc1": 1028,
+      "dcc1_mix": 824,
+      "encode_seconds": 0.00945004200184485,
+      "dcc2": 459,
+      "archive_sha256": "a964b4a2493534b496590936d6472b5ca5523c95689c3d8c0c8619201fc0f8be",
+      "decode_seconds": 0.010785083002701867,
+      "exact": true
+    },
+    {
+      "name": "flights.csv",
+      "bytes": 2350,
+      "sha256": "237d834127d9c6355630d8f443a7a2377b5925923010009b59809ba0b67f4fac",
+      "standard": {
+        "zlib": 701,
+        "lzma": 640,
+        "bz2": 619,
+        "brotli": 456,
+        "zstd": 554
+      },
+      "symbols": 1584,
+      "dcc1": 1028,
+      "dcc1_mix": 792,
+      "encode_seconds": 0.00823145799949998,
+      "dcc2": 348,
+      "archive_sha256": "fe7d3a76d2ee938553650fd405657cf69004f9077629192be84733d1de506de5",
+      "decode_seconds": 0.007317165996937547,
+      "exact": true
+    }
+  ],
+  "totals": {
+    "bytes": 2576406,
+    "dcc1": 202906,
+    "dcc1_mix": 184546,
+    "dcc2": 117727,
+    "best_original_three_per_file": 184632,
+    "best_available_per_file": 173784
+  },
+  "shard_sha256": "77cf780cebe52b6e83e3a2ac84bc56d8059363113e41d17a023f1d8b2ed0fc0b",
+  "additional": [
+    {
+      "name": "example_png.png",
+      "bytes": 12270,
+      "sha256": "2b618c7b82e8c0d44424a363a436eaf01e9204d418100b2823f59d11ba0430eb",
+      "standard": {
+        "zlib": 11640,
+        "lzma": 11784,
+        "bz2": 12172,
+        "brotli": 11714,
+        "zstd": 11613
+      },
+      "encode_seconds": 0.0214767080033198,
+      "dcc2": 11612,
+      "archive_sha256": "2ba1059f63af5a0b27753418730d94fac24f5f179d766a8efbc1751d2028ffd2",
+      "decode_seconds": 0.0239919999949052,
+      "exact": true
+    },
+    {
+      "name": "example_jpg_low_quality.jpg",
+      "bytes": 8693,
+      "sha256": "2f5e620b81883574c6e70fceb97f7e3978d37da254286685084aa94a3ad2e70f",
+      "standard": {
+        "zlib": 6806,
+        "lzma": 6740,
+        "bz2": 7409,
+        "brotli": 6688,
+        "zstd": 6733
+      },
+      "encode_seconds": 0.01652674999786541,
+      "dcc2": 6539,
+      "archive_sha256": "665505653e02e081b4dd84f7a229015a9851576680f82d2c5dfc77863bddea0d",
+      "decode_seconds": 0.0156964589987183,
+      "exact": true
+    },
+    {
+      "name": "random_seed_31",
+      "bytes": 65536,
+      "sha256": "e4466e1482c8b52274e96574477701107a1f0b908210954acfeda2a0745defa9",
+      "standard": {
+        "zlib": 65562,
+        "lzma": 65600,
+        "bz2": 66187,
+        "brotli": 65540,
+        "zstd": 65549
+      },
+      "encode_seconds": 0.12749545899714576,
+      "dcc2": 65584,
+      "archive_sha256": "fb1e4a3b7025fb12f0dd878850e894d8e0f1bbdbc11f84db058a170fcc9c8c53",
+      "decode_seconds": 8.508400060236454e-05,
+      "exact": true
+    },
+    {
+      "name": "tinystories_100000_101000",
+      "bytes": 790714,
+      "sha256": "35105bc7919173507a4b9a2fbd39c56f1f05147bee41de29444d4e65fa4f01f0",
+      "standard": {
+        "zlib": 246864,
+        "lzma": 194884,
+        "bz2": 167548,
+        "brotli": 193610,
+        "zstd": 196404
+      },
+      "encode_seconds": 1.6193547080038115,
+      "dcc2": 150748,
+      "archive_sha256": "79dd77156e66b4424475e8dc60da824c5ec550f59787797c8cd5d81b7462b50f",
+      "decode_seconds": 1.6593392080030753,
+      "exact": true
+    }
+  ]
+}

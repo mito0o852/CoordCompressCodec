@@ -10,7 +10,7 @@ from typing import Sequence
 
 from .builder import BuilderConfig, UniverseBuilder
 from .codec import DcDecoder, DcEncoder
-from .file_format import Wrapper, pack_payload
+from .file_format import Wrapper, pack_payload, unpack_payload
 from .metrics import CompressionMetrics
 from .universe import CoordinateUniverse
 
@@ -67,7 +67,8 @@ def evaluate_documents(
     for name, data in zip(row_names, documents):
         payload = encoder.encode_bytes(data)
         archive = pack_payload(payload, universe=universe, wrapper=wrapper)
-        restored = decoder.decode_to_bytes(payload)
+        parsed = unpack_payload(archive, universe=universe)
+        restored = decoder.decode_to_bytes(parsed)
         rows.append(
             CompressionMetrics(
                 name=name,
@@ -77,7 +78,7 @@ def evaluate_documents(
                 zlib_bytes=len(zlib.compress(data, level=9)),
                 lzma_bytes=len(lzma.compress(data, preset=9)),
                 bz2_bytes=len(bz2.compress(data, compresslevel=9)),
-                roundtrip=restored == data,
+                roundtrip=parsed == payload and restored == data,
             )
         )
     return rows

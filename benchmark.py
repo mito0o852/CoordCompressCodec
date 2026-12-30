@@ -21,7 +21,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--active-min-count", type=int, default=2)
     parser.add_argument(
         "--wrapper",
-        choices=("none", "zlib", "lzma", "bz2", "best"),
+        choices=("none", "zlib", "lzma", "bz2", "best", "mix"),
         default="best",
         help="Final wrapper used for DCC1 payload bytes.",
     )

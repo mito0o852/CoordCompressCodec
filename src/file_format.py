@@ -9,18 +9,20 @@ mismatch is caught before reconstruction.
 from __future__ import annotations
 
 import bz2
+from io import BytesIO
 import json
 import lzma
 import struct
 import zlib
 from typing import Literal
 
+from .archive import compress, decompress
 from .codec import EncodedPayload
 from .universe import CoordinateUniverse
 
 
 MAGIC = b"DCC1"
-Wrapper = Literal["none", "zlib", "lzma", "bz2", "best"]
+Wrapper = Literal["none", "zlib", "lzma", "bz2", "best", "mix"]
 
 
 def pack_payload(
@@ -36,7 +38,8 @@ def pack_payload(
         universe: Universe used to encode the payload. Its fingerprint is stored
             in the header for decode-time validation.
         wrapper: Final entropy wrapper. ``"best"`` tries ``none``, ``zlib``,
-            ``lzma``, and ``bz2`` and keeps the smallest body.
+            ``lzma``, and ``bz2`` and keeps the smallest body. The optional
+            ``mix`` extension stores the varints in a DCC2 frame.
 
     Returns:
         Complete DCC1 file bytes.
@@ -81,7 +84,8 @@ def unpack_payload(data: bytes, *, universe: CoordinateUniverse | None = None) -
     header = json.loads(data[header_start:header_end].decode("utf-8"))
     if universe is not None and header.get("universe_hash") != universe.fingerprint():
         raise ValueError("Payload was encoded with a different coordinate universe.")
-    body = remove_wrapper(data[header_end:], str(header["wrapper"]))
+    body = remove_wrapper(data[header_end:], str(header["wrapper"]),
+                          max_bytes=10 * int(header["symbol_count"]))
     symbols = tuple(decode_varints(body))
     if len(symbols) != int(header["symbol_count"]):
         raise ValueError("Decoded symbol count does not match DCC1 header.")
@@ -139,6 +143,10 @@ def apply_wrapper(data: bytes, wrapper: Wrapper) -> tuple[str, bytes]:
         return "lzma", lzma.compress(data, preset=9)
     if wrapper == "bz2":
         return "bz2", bz2.compress(data, compresslevel=9)
+    if wrapper == "mix":
+        frame = BytesIO()
+        compress(BytesIO(data), frame)
+        return "mix", frame.getvalue()
     if wrapper != "best":
         raise ValueError(f"Unknown wrapper: {wrapper}")
     options = [
@@ -150,7 +158,7 @@ def apply_wrapper(data: bytes, wrapper: Wrapper) -> tuple[str, bytes]:
     return min(options, key=lambda item: len(item[1]))
 
 
-def remove_wrapper(data: bytes, wrapper: str) -> bytes:
+def remove_wrapper(data: bytes, wrapper: str, *, max_bytes: int | None = None) -> bytes:
     """Reverse a final entropy wrapper."""
 
     if wrapper == "none":
@@ -161,4 +169,8 @@ def remove_wrapper(data: bytes, wrapper: str) -> bytes:
         return lzma.decompress(data)
     if wrapper == "bz2":
         return bz2.decompress(data)
+    if wrapper == "mix":
+        body = BytesIO()
+        decompress(BytesIO(data), body, max_bytes=max_bytes)
+        return body.getvalue()
     raise ValueError(f"Unknown wrapper: {wrapper}")

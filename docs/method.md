@@ -1,4 +1,11 @@
-# Method
+# Methods
+
+The [DCC2 archive](archive.md) predicts the next bit directly from the
+reconstructed prefix and codes it with integer intervals. This is the
+standalone format in the manuscript. The optional DCC1 mix wrapper applies
+the native coder to serialized coordinate IDs and still requires the table.
+
+## Original DCC1 pipeline
 
 CoordCompressCodec builds a shared coordinate universe from recurring byte
 sequences.

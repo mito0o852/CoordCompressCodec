@@ -16,7 +16,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--out", type=Path, required=True, help="Output .dcc payload file.")
     parser.add_argument(
         "--wrapper",
-        choices=("none", "zlib", "lzma", "bz2", "best"),
+        choices=("none", "zlib", "lzma", "bz2", "best", "mix"),
         default="best",
         help="Final entropy wrapper for the encoded symbol stream.",
     )

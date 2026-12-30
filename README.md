@@ -2,51 +2,46 @@
 
 # CoordCompressCodec
 
-### Lossless recursive coordinate compression for text and structured bytes.
-
-Learn recurring structure. Map it into compact coordinate symbols. Decode back
-to the exact original bytes.
-
-<p>
-  <a href="LICENSE"><img alt="License: Non-Commercial" src="https://img.shields.io/badge/license-non--commercial-0f766e"></a>
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2563eb">
-  <img alt="Exact decode" src="https://img.shields.io/badge/decode-exact-7c3aed">
-  <img alt="Codec" src="https://img.shields.io/badge/codec-DCC1-ee4c2c">
-  <img alt="Coordinates" src="https://img.shields.io/badge/tokens-recursive%20coordinates-0f766e">
-</p>
-
-<strong>Compress files and corpora with a shared coordinate universe. Keep
-roundtrip recovery exact.</strong>
+Lossless file compression with a standalone adaptive byte coder and a shared dictionary codec.
 
 </div>
 
----
+## Research paper
 
-CoordCompressCodec is a lossless coordinate representation and compression
-system for text and structured byte data. It learns recurring structures, maps
-them into compact coordinate symbols, and decodes those symbols back to the
-exact original bytes.
+[**Lossless Recursive Tokenization and Adaptive Byte Coding**](docs/recursive-compression.pdf)
 
-```text
-bytes -> layer 1 coordinates -> layer 2 coordinates -> encoded payload
+Moustapha Oumar · December 26, 2026 · 12 pages
+
+[Archive results](docs/archive_results.json) · [Minimum-token byte study](results/minimum_bytes.json) · [Worked examples](scripts/paper_examples.py) · [Verify all twelve reports](https://github.com/mito0o852/CoordCompressCodecLM/blob/main/reproduction/README.md)
+
+## Which format do I need?
+
+| Format | What travels with the file | Use |
+|---|---|---|
+| [DCC2](docs/archive.md) | Header and independent blocks | Store or restore arbitrary bytes without a learned table |
+| [DCC1](docs/file_format.md) | Payload plus the matching external universe | Inspect coordinate IDs and study reusable dictionaries |
+
+DCC2 predicted raw bits and restored all nine tested files byte for byte.
+It stored five development inputs in **117,727 bytes**. Choosing the smallest
+of five conventional outputs per file used 173,784 bytes. Logs accounted for
+89% of the difference. The remaining four files used 49,013 versus 55,182
+bytes. The 65,536-byte random control grew by 48 bytes. See the
+[measurements](docs/archive_results.json) and [replay instructions](docs/archive.md).
+
+```sh
+python archive.py build
+python archive.py compress examples/sample_texts/access_log.txt artifacts/logs.dcc
+python archive.py decompress artifacts/logs.dcc artifacts/restored.log
+cmp examples/sample_texts/access_log.txt artifacts/restored.log
 ```
 
-Compression is the first measurable application. The broader purpose is
-training-token reduction for language models: encode a corpus into fewer
-coordinate tokens, train the model on that shorter coordinate stream, and decode
-generated coordinate tokens back to normal text with a deterministic decoder.
+## DCC1 and shared coordinates
 
-The goal of this first release is to provide a clean, auditable implementation
-of the coordinate system, with exact decode, a documented file format, and
-reproducible benchmarks.
-
-<table>
-  <tr>
-    <td><strong>0.058</strong><br>payload ratio on Apache logs with a shared universe</td>
-    <td><strong>0.101</strong><br>coordinate symbol ratio on Apache logs</td>
-    <td><strong>Exact</strong><br>decode back to the original bytes</td>
-  </tr>
-</table>
+DCC1 converts bytes into a stream of recursive dictionary entries and
+literal bytes. The original five payloads need 202,906 bytes plus 49,792
+bytes for one XZ-compressed universe. Shorter symbol sequences can still
+increase file size. DCC2 bypasses this stage entirely. The following
+examples and diagrams describe the original dictionary workflow.
 
 ![Coordinate compression pipeline](docs/assets/coordinate_pipeline.svg)
 
@@ -74,7 +69,7 @@ meaning inside a shared universe.
 
 | Use case | What coordinates provide |
 |---|---|
-| File compression | Fewer symbols and smaller DCC1 payloads for repeated structures |
+| File compression | Compare symbol count and serialized payload size separately |
 | Corpus compression | Shared universe amortizes dictionary cost across many files |
 | LLM training | Fewer training tokens for the same original corpus |
 | LLM inference | Model can emit compact coordinate tokens, then decode to text |
@@ -132,11 +127,11 @@ Useful LLM-facing metrics:
 
 | Metric | Meaning |
 |---|---|
-| coordinate token ratio | coordinate tokens divided by baseline LLM tokens, or by bytes when using byte-level proxy metrics |
+| coordinate token ratio | coordinate tokens divided by baseline model tokens |
 | exact roundtrip | decoded training sample equals original sample |
 | universe size | number of coordinate IDs added to the model vocabulary |
 | bytes per generated token | how much decoded text each generated coordinate token carries |
-| learnability | validation loss of a model trained on coordinate tokens |
+| prediction | validation loss in bits per prepared byte under the stated budget |
 
 ## System Architecture
 
@@ -239,7 +234,7 @@ python benchmark.py \
   --save-universe artifacts/universe.json
 ```
 
-## Benchmark Snapshot
+## Original DCC1 benchmark
 
 This benchmark uses the sample files in this workspace and a shared coordinate
 universe:
@@ -289,20 +284,12 @@ tests/
 examples/
 ```
 
-## Honest Scope
+## Scope of the comparison
 
-This is V1. It is a clean prototype of the coordinate compression method. It is
-not claiming to beat mature compressors on every byte-level archive benchmark.
-The main measurements are:
-
-- exact roundtrip
-- coordinate symbol ratio
-- DCC1 payload ratio with a shared universe
-- comparison against zlib, lzma, and bz2
-
-For small files, storing the universe can dominate size. The intended V1 use
-case is shared-universe compression, corpus compression, and LLM
-training-token reduction experiments.
+The DCC1 benchmark fits the table to the input files themselves. Its ratios
+exclude the table. The DCC2 study measures serialized archives, reports
+additional checks and includes all headers. Neither study measures training
+speed or the quality of language-model predictions.
 
 ## License
 
